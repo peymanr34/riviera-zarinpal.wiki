@@ -104,6 +104,23 @@ return Content($"Failed, Error {result.Data.Code}: {result.Error.Message}");
 }
 ```
 
+## Pending Payments
+You can get the transactions that has not been verified via the `GetPendingPaymentsAsync` method.
+
+```csharp
+var result = await _zarinpal.GetPendingPaymentsAsync();
+```
+
+## Refund
+You can refund a transaction via the `RefundAsync` method.
+
+- **Authority** is the transaction unique id.
+- **AccessToken** is a personal access token that can be generated in your user account page.
+
+```csharp
+var result = await _zarinpal.RefundAsync("authority", "accessToken");
+```
+
 ## Sandbox Issues
 Since the release of the v4 (in 2020), the service returns a html response if you try to use the "Sandbox" feature.
 
