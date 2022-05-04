@@ -40,6 +40,8 @@ You can request a payment via the `RequestPaymentAsync` method.
 - **CallbackUri** is the url to redirect to after the transaction. 
 
 ```csharp
+// using Riviera.ZarinPal.V4.Models;
+
 [Route("send")]
 public async Task<IActionResult> Send()
 {
@@ -70,6 +72,8 @@ You can verify the transaction via the `VerifyPaymentAsync` method.
 After the transaction was completed, the payment provider will redirect to this action. 
 
 ```csharp
+// using Riviera.ZarinPal.V4.Models;
+
 [Route("get")]
 public async Task<IActionResult> Get()
 {
@@ -100,7 +104,7 @@ return Content($"Failed, Error {result.Data.Code}: {result.Error.Message}");
 }
 ```
 
-## Sandbox
+## Sandbox Issues
 Since the release of the v4 (in 2020), the service returns a html response if you try to use the "Sandbox" feature.
 
 Because of this bug, we have a check for html responses and you may see the following exception:
