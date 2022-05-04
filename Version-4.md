@@ -1,5 +1,5 @@
 ## Configuration
-To use the `ZarinPalService` (v4) you need to register it in the `IServiceCollection`.
+To use the `ZarinPalService` (v4) you need to register it via the `IServiceCollection`.
 
 ```csharp
 // using Riviera.ZarinPal;
@@ -21,8 +21,6 @@ Then add the following options to your `appsettings.Development.json` file.
 After registering the service, you need to add it to your controller.
 
 ```csharp
-// using Riviera.ZarinPal;
-
 public class HomeController : Controller
 {
     private readonly Riviera.ZarinPal.V4.ZarinPalService _zarinpal;
@@ -35,17 +33,17 @@ public class HomeController : Controller
 ```
 
 ## Requesting a payment
-You can request a payment via `RequestPaymentAsync` method.
+You can request a payment via the `RequestPaymentAsync` method.
 
 - **Amount** is the transaction amount.
 - **Description** is a short description about the transaction.
-- **Callback Url** is the url to redirect to after the transaction. 
+- **CallbackUri** is the url to redirect to after the transaction. 
 
 ```csharp
 [Route("send")]
 public async Task<IActionResult> Send()
 {
-    var newPayment = new NewPayment
+    var payment = new NewPayment
     {
         Amount = 1000,
         Description = "This is a test payment",
@@ -53,7 +51,7 @@ public async Task<IActionResult> Send()
         Currency = "IRR",
     };
 
-    var result = await _zarinpal.RequestPaymentAsync(newPayment);
+    var result = await _zarinpal.RequestPaymentAsync(payment);
 
     if (result?.Data?.PaymentUri != null && result.Data.Code == 100)
     {
@@ -65,9 +63,9 @@ public async Task<IActionResult> Send()
 ```
 
 ## Verifying a payment
-You can verify the transaction via `VerifyPaymentAsync` method.
+You can verify the transaction via the `VerifyPaymentAsync` method.
 
-> This action was our **Callback Url** in the `RequestPaymentAsync` method.
+> This action was our **CallbackUri** in the `RequestPaymentAsync` method.
 
 After the transaction was completed, the payment provider will redirect to this action. 
 
@@ -101,3 +99,17 @@ if (result?.Data != null && (result.Data.Code == 100 || result.Data.Code == 101)
 return Content($"Failed, Error {result.Data.Code}: {result.Error.Message}");
 }
 ```
+
+## Sandbox
+Since the release of the v4 (in 2020), the service returns a html response if you try to use the "Sandbox" feature.
+
+Because of this bug, we have a check for html responses and you may see the following exception:
+
+```log
+An unhandled exception occurred while processing the request.
+Exception: Server returned an invalid value (html).
+```
+
+To avoid this exception, you may need to remove the `"IsDevelopment": true` option (or set it to `false`) and test with the production endpoint.
+
+> You can also call the customer support and ask them to fix this issue!
