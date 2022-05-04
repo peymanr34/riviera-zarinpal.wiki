@@ -1,4 +1,4 @@
-## Startup Configuration
+## Configuration
 To use the `ZarinPalService` you need to register it in your `Startup.cs` class.
 
 ```csharp
