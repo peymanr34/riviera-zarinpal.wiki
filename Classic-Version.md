@@ -34,7 +34,7 @@ public class HomeController : Controller
 ```
 
 ## Requesting a payment
-You can request a payment via `RequestPaymentAsync` method.
+You can request a payment via the `RequestPaymentAsync` method.
 
 - **Amount** is the transaction amount.
 - **Description** is a short description about the transaction.
@@ -60,7 +60,7 @@ public async Task<IActionResult> Send()
 ```
 
 ## Verifying a payment
-You can verify the transaction via `VerifyPaymentAsync` method.
+You can verify the transaction via the `VerifyPaymentAsync` method.
 
 > This action was our **Callback Url** in the `RequestPaymentAsync` method.
 > After the transaction was completed, the payment provider will redirect to this action. 
