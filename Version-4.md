@@ -77,30 +77,30 @@ After the transaction was completed, the payment provider will redirect to this 
 [Route("get")]
 public async Task<IActionResult> Get()
 {
-// Get Status and Authority and show error if not available.
-if (!Request.Query.TryGetValue("Status", out var status) ||
-    !Request.Query.TryGetValue("Authority", out var authority))
-{
-    return Content("Bad request.");
-}
+    // Get Status and Authority and show error if not available.
+    if (!Request.Query.TryGetValue("Status", out var status) ||
+        !Request.Query.TryGetValue("Authority", out var authority))
+    {
+        return Content("Bad request.");
+    }
 
-// Check if query string status is valid.
-if (_zarinpal.IsStatusValid(status) == false)
-{
-    return Content("Failed.");
-}
+    // Check if query string status is valid.
+    if (_zarinpal.IsStatusValid(status) == false)
+    {
+        return Content("Failed.");
+    }
 
-long amount = 1000;
-var result = await _zarinpal.VerifyPaymentAsync(amount, authority);
+    long amount = 1000;
+    var result = await _zarinpal.VerifyPaymentAsync(amount, authority);
 
-// Check if transaction was successful.
-if (result?.Data != null && (result.Data.Code == 100 || result.Data.Code == 101))
-{
-    return Content($"Success, RefId: {result.Data.RefId}");
-}
+    // Check if transaction was successful.
+    if (result?.Data != null && (result.Data.Code == 100 || result.Data.Code == 101))
+    {
+        return Content($"Success, RefId: {result.Data.RefId}");
+    }
 
-// Show unsuccessful transaction with code.
-return Content($"Failed, Error {result.Data.Code}: {result.Error.Message}");
+    // Show unsuccessful transaction with code.
+    return Content($"Failed, Error {result.Data.Code}: {result.Error.Message}");
 }
 ```
 
