@@ -23,9 +23,9 @@ After registering the service, you need to add it to your controller.
 ```csharp
 public class HomeController : Controller
 {
-    private readonly Riviera.ZarinPal.V4.ZarinPalService _zarinpal;
+    private readonly Riviera.ZarinPal.V4.ZarinPalService _zarinPal;
 
-    public HomeController(Riviera.ZarinPal.V4.ZarinPalService zarinpal)
+    public HomeController(Riviera.ZarinPal.V4.ZarinPalService zarinPal)
     {
         _zarinPal = zarinPal;
     }
