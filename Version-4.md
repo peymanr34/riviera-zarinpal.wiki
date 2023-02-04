@@ -2,9 +2,7 @@
 To use the `ZarinPalService` (v4) you need to register it via the `IServiceCollection`.
 
 ```csharp
-// using Riviera.ZarinPal;
-
-builder.Services.Configure<ZarinPalOptions>(options => builder.Configuration.GetSection("ZarinPal").Bind(options));
+builder.Services.Configure<Riviera.ZarinPal.V4.ZarinPalOptions>(options => builder.Configuration.GetSection("ZarinPal").Bind(options));
 builder.Services.AddHttpClient<Riviera.ZarinPal.V4.ZarinPalService>();
 ```
 
